@@ -314,7 +314,23 @@ function resetToCover() {
           });
 
           if (!response.ok || String(result.success) === "false") {
-            throw new Error(result.message || "The RSVP could not be sent.");
+            const reason = String(result.message || "");
+
+            if (/activat/i.test(reason)) {
+              /*
+                FormSubmit has not been activated yet: it has just emailed an
+                "Activate Form" link to rsvpEmail. Until that link is pressed,
+                RSVPs are not delivered.
+              */
+              showRsvpStatus(
+                "Almost ready: the RSVP form needs a one-time activation. " +
+                "An activation email has been sent to Hend — once it's confirmed, please send your RSVP again.",
+                "error"
+              );
+              return;
+            }
+
+            throw new Error(reason || "The RSVP could not be sent.");
           }
         } else if (googleScriptUrl) {
           await fetch(googleScriptUrl, {

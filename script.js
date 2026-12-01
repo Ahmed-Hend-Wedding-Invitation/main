@@ -228,7 +228,7 @@ function resetToCover() {
      RSVP submissions will start being saved. While this is empty, the form
      stays fully usable but sends nothing anywhere.
   */
-  const googleScriptUrl = "";
+  const googleScriptUrl = "https://script.google.com/macros/s/AKfycbwuNAf1SWzacnBkBguh7hFQjaPcggrJun2dKwaFcJLvYCPEZq6pZYVX1ROr_J0ATXo8/exec";
 
   /*
      Email RSVPs (FormSubmit — free, no account needed).
@@ -237,7 +237,11 @@ function resetToCover() {
      open it and press "Activate Form" once. After that, every RSVP
      arrives in that inbox as an email with the guest's name and message.
   */
-  const rsvpEmail = "HendGalalMohamed1@gmail.com";
+  /*
+     FormSubmit is not reachable from Egyptian connections, so it is switched
+     off: RSVPs go to the Google Sheet above (which emails Hend and Ahmed).
+  */
+  const rsvpEmail = "";
 
   /* A copy of every RSVP also goes to this address. */
   const rsvpCc = "Ahmedsalman.medical@gmail.com";

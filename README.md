@@ -33,48 +33,28 @@ const weddingDate = new Date("2026-12-18T19:00:00+02:00");
 
 ## RSVP — receiving messages
 
-### Easiest: get every RSVP by email
+FormSubmit could not be reached from Egyptian connections
+(`ERR_CONNECTION_REFUSED`), so RSVPs go through Google instead: a small
+Google Apps Script saves each RSVP in a Google Sheet and emails it to
+both Hend and Ahmed.
 
-In `script.js`, put the address that should receive RSVPs:
+1. Open https://sheets.new (signed in with the Google account that should
+   keep the RSVP list) and name the sheet "Ahmed & Hend RSVPs".
+2. **Extensions → Apps Script**. Delete what's there and paste
+   [`google-apps-script/Code.gs`](google-apps-script/Code.gs). Save.
+3. **Deploy → New deployment → ⚙ → Web app**.
+   Execute as: **Me** · Who has access: **Anyone** → **Deploy**.
+4. Authorize: pick the account → "Google hasn't verified this app" →
+   **Advanced → Go to … (unsafe)** → **Allow**. (It is your own script.)
+5. Copy the **Web app URL** (ends in `/exec`) into `script.js`:
 
 ```js
-const rsvpEmail = "HendGalalMohamed1@gmail.com";   // gets the activation email
-const rsvpCc = "Ahmedsalman.medical@gmail.com";    // gets a copy of every RSVP
+const googleScriptUrl = "https://script.google.com/macros/s/…/exec";
+const rsvpEmail = "";
 ```
 
-RSVPs are sent through FormSubmit (free, no account). After the site is
-online, send one test RSVP yourself: FormSubmit emails that address an
-"Activate Form" link — press it once. From then on each RSVP arrives as an
-email with the guest's name and message. (Guests see "Thank you, … Your RSVP
-has been sent"; if sending fails they see an error and can try again.)
-
-While both `rsvpEmail` and `googleScriptUrl` are empty, the form sends
-nothing and tells the guest it didn't send.
-
-### Or: collect RSVPs in a Google Sheet
-
-Leave `rsvpEmail` empty and set `googleScriptUrl` instead. Ahmed & Hend need
-**their own** Google Sheet and Google Apps Script web app:
-
-1. Create a new Google Sheet (e.g. "Ahmed & Hend RSVPs") with header row:
-   `Timestamp | Name | Message`.
-2. In that sheet: **Extensions → Apps Script**, and paste:
-
-   ```js
-   function doPost(e) {
-     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-     const data = JSON.parse(e.postData.contents);
-     sheet.appendRow([new Date(), data.name, data.message]);
-     return ContentService.createTextOutput("OK");
-   }
-   ```
-
-3. **Deploy → New deployment → Web app**, with
-   *Execute as:* **Me**, *Who has access:* **Anyone**.
-4. Copy the generated `.../exec` URL and paste it into `googleScriptUrl`
-   in `script.js`.
-
-Never point this at another couple's script URL or sheet.
+A free Gmail account can send about 100 emails a day, so up to ~50 RSVPs a
+day reach both of them; every RSVP is in the sheet either way.
 
 ## Social preview
 

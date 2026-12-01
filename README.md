@@ -1,6 +1,6 @@
 # Ahmed & Hend — Wedding Invitation
 
-Live site: https://abdelrahmanmohaamed.github.io/ahmed-hend/
+Live site: https://ahmed-hend-wedding-invitation.github.io/main/
 
 Static wedding invitation site.
 
@@ -79,7 +79,7 @@ Never point this at another couple's script URL or sheet.
 ## Social preview
 
 Open Graph and Twitter Card tags in `index.html` point at
-`https://abdelrahmanmohaamed.github.io/ahmed-hend/assets/wedding-preview.jpg`.
+`https://ahmed-hend-wedding-invitation.github.io/main/assets/wedding-preview.jpg`.
 If the site is published at a different URL, update `og:url`, `og:image`,
 `og:image:secure_url` and `twitter:image` to match — social platforms
 require absolute URLs.

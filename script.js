@@ -245,13 +245,20 @@ function resetToCover() {
   const rsvpForm = document.getElementById("rsvpForm");
   const rsvpStatus = document.getElementById("rsvpStatus");
 
-  function showRsvpStatus(text, kind) {
+  function showRsvpStatus(text, kind, detail) {
     if (!rsvpStatus) {
       return;
     }
 
     rsvpStatus.textContent = text;
     rsvpStatus.className = "rsvp-status" + (kind ? " " + kind : "");
+
+    if (detail) {
+      const small = document.createElement("small");
+      small.className = "rsvp-detail";
+      small.textContent = detail;
+      rsvpStatus.appendChild(small);
+    }
   }
 
   if (rsvpForm) {
@@ -309,9 +316,16 @@ function resetToCover() {
             }
           );
 
-          const result = await response.json().catch(function () {
-            return {};
-          });
+          const raw = await response.text();
+          let result = {};
+
+          try {
+            result = JSON.parse(raw);
+          } catch (parseError) {
+            result = { success: "false", message: raw.slice(0, 160) };
+          }
+
+          console.log("FormSubmit reply", response.status, result);
 
           if (!response.ok || String(result.success) === "false") {
             const reason = String(result.message || "");
@@ -330,7 +344,9 @@ function resetToCover() {
               return;
             }
 
-            throw new Error(reason || "The RSVP could not be sent.");
+            throw new Error(
+              "FormSubmit " + response.status + ": " + (reason || "no message")
+            );
           }
         } else if (googleScriptUrl) {
           await fetch(googleScriptUrl, {
@@ -358,7 +374,8 @@ function resetToCover() {
         console.error(error);
         showRsvpStatus(
           "Sorry, it didn't send. Please check your connection and try again.",
-          "error"
+          "error",
+          "Details: " + (error && error.message ? error.message : String(error))
         );
       } finally {
         submitButton.disabled = false;

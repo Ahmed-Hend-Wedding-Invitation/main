@@ -1180,3 +1180,11 @@ body {
     width: 300px;
   }
 }
+
+.rsvp-detail {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #7a6255;
+  overflow-wrap: anywhere;
+}

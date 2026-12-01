@@ -297,56 +297,74 @@ function resetToCover() {
 
       try {
         if (rsvpEmail) {
-          const response = await fetch(
-            "https://formsubmit.co/ajax/" + encodeURIComponent(rsvpEmail),
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json"
-              },
-              body: JSON.stringify({
-                Name: name,
-                Message: message || "(no message)",
-                _subject: "New RSVP for Ahmed & Hend — " + name,
-                _cc: rsvpCc,
-                _template: "table",
-                _captcha: "false"
-              })
-            }
-          );
+          const fields = {
+            Name: name,
+            Message: message || "(no message)",
+            _subject: "New RSVP for Ahmed & Hend — " + name,
+            _cc: rsvpCc,
+            _template: "table",
+            _captcha: "false"
+          };
 
-          const raw = await response.text();
-          let result = {};
+          let response = null;
 
           try {
-            result = JSON.parse(raw);
-          } catch (parseError) {
-            result = { success: "false", message: raw.slice(0, 160) };
+            response = await fetch(
+              "https://formsubmit.co/ajax/" + encodeURIComponent(rsvpEmail),
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Accept: "application/json"
+                },
+                body: JSON.stringify(fields)
+              }
+            );
+          } catch (networkError) {
+            /*
+              The browser could not read FormSubmit's reply (cross-site
+              permissions or a blocked request). Send it again as a plain
+              form post, which does not need to read the reply.
+            */
+            console.warn("FormSubmit AJAX failed, using form post", networkError);
+            await fetch(
+              "https://formsubmit.co/" + encodeURIComponent(rsvpEmail),
+              {
+                method: "POST",
+                mode: "no-cors",
+                body: new URLSearchParams(fields)
+              }
+            );
           }
 
-          console.log("FormSubmit reply", response.status, result);
+          if (response) {
+            const raw = await response.text();
+            let result = {};
 
-          if (!response.ok || String(result.success) === "false") {
-            const reason = String(result.message || "");
-
-            if (/activat/i.test(reason)) {
-              /*
-                FormSubmit has not been activated yet: it has just emailed an
-                "Activate Form" link to rsvpEmail. Until that link is pressed,
-                RSVPs are not delivered.
-              */
-              showRsvpStatus(
-                "Almost ready: the RSVP form needs a one-time activation. " +
-                "An activation email has been sent to Hend — once it's confirmed, please send your RSVP again.",
-                "error"
-              );
-              return;
+            try {
+              result = JSON.parse(raw);
+            } catch (parseError) {
+              result = { success: "false", message: raw.slice(0, 160) };
             }
 
-            throw new Error(
-              "FormSubmit " + response.status + ": " + (reason || "no message")
-            );
+            console.log("FormSubmit reply", response.status, result);
+
+            if (!response.ok || String(result.success) === "false") {
+              const reason = String(result.message || "");
+
+              if (/activat/i.test(reason)) {
+                showRsvpStatus(
+                  "Almost ready: the RSVP form needs a one-time activation. " +
+                  "An activation email has been sent to Hend — once it's confirmed, please send your RSVP again.",
+                  "error"
+                );
+                return;
+              }
+
+              throw new Error(
+                "FormSubmit " + response.status + ": " + (reason || "no message")
+              );
+            }
           }
         } else if (googleScriptUrl) {
           await fetch(googleScriptUrl, {

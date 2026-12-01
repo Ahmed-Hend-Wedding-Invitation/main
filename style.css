@@ -1,0 +1,1127 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --cream: #f7fbfe;
+  --paper: #ffffff;
+  --brown: #263e52;
+  --taupe: #527895;
+  --gold: #8faabd;
+  --sage: #dce8f0;
+  --dark: #294a64;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: "Cormorant Garamond", serif;
+
+  text-align: center;
+  direction: ltr;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.hidden {
+  display: none;
+}
+
+/* =========================
+   Cover
+========================= */
+
+.cover {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: url("assets/cover.svg") center/cover no-repeat;
+}
+
+.cover-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(237, 246, 252, 0.10),
+      rgba(89, 126, 153, 0.28)
+    ),
+    radial-gradient(
+      circle at center,
+      transparent 25%,
+      rgba(33, 67, 91, 0.10)
+    );
+}
+
+.cover-card {
+  position: relative;
+  width: min(92%, 650px);
+  padding: clamp(38px, 7vw, 72px) 26px;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  background: rgba(246, 251, 254, 0.56);
+  color: var(--dark);
+  text-align: center;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 28px 80px rgba(36, 75, 103, 0.18);
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 14px;
+  text-align: center;
+}
+
+.cover h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 8px 0 20px;
+  font-size: clamp(62px, 14vw, 112px);
+  line-height: 0.76;
+  font-weight: 500;
+  text-align: center;
+}
+
+.cover h1 b {
+  margin: 12px 0;
+  color: #7f9eb5;
+  font-size: 0.38em;
+  font-weight: 400;
+}
+
+.cover-date {
+  margin: 30px 0;
+  letter-spacing: 0.34em;
+  font-size: 19px;
+  text-align: center;
+}
+
+.primary-btn,
+.outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.primary-btn {
+  border: 1px solid #6f93ad;
+  background: #527895;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(41, 74, 100, 0.16);
+}
+
+.primary-btn:hover,
+.outline-btn:hover {
+  transform: translateY(-3px);
+}
+
+.sound-note {
+  margin: 18px 0 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 13px;
+  text-align: center;
+  opacity: 0.82;
+}
+
+/* =========================
+   General Sections
+========================= */
+
+.section {
+  width: min(100%, 980px);
+  margin: auto;
+  padding: 95px 22px;
+  text-align: center;
+}
+
+.ornament {
+  margin-bottom: 24px;
+  color: var(--gold);
+  font-size: 28px;
+  text-align: center;
+}
+
+/* =========================
+   Quran Verse
+========================= */
+
+.verse {
+  font-family: "Amiri", serif;
+  text-align: center;
+  direction: rtl;
+}
+
+.bismillah {
+  font-size: clamp(22px, 4vw, 30px);
+  text-align: center;
+}
+
+.ayah {
+  max-width: 800px;
+  margin: 28px auto;
+  font-size: clamp(25px, 5vw, 38px);
+  line-height: 2;
+  text-align: center;
+}
+
+.surah {
+  color: var(--taupe);
+  font-size: 16px;
+  text-align: center;
+}
+
+.verse .ornament {
+  text-align: center;
+}
+
+/* =========================
+   Welcome
+========================= */
+
+.welcome {
+  padding-top: 80px;
+  text-align: center;
+}
+
+.welcome h2 {
+  margin: 18px 0 28px;
+  color: var(--taupe);
+  font-size: clamp(58px, 12vw, 102px);
+  font-weight: 500;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: .9;
+}
+
+.welcome h2 div {
+  display: block;
+}
+
+.welcome h2 .amp {
+  color: #8FB5D9;
+  font-size: .42em;
+  margin: 8px 0;
+}
+
+.arabic-copy {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(18px, 3.6vw, 25px);
+  line-height: 1.7;
+  text-align: center;
+  direction: ltr;
+}
+
+/* =========================
+   Couple Photo
+========================= */
+
+.photo-panel {
+  position: relative;
+  width: min(92%, 1050px);
+  margin: 0 auto 55px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(41, 74, 100, 0.16);
+}
+
+.photo-panel img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.photo-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 30px;
+  background: linear-gradient(
+    transparent,
+    rgba(31, 63, 86, 0.72)
+  );
+  color: #fff;
+  text-align: center;
+}
+
+.photo-caption strong {
+  letter-spacing: 0.14em;
+}
+
+/* =========================
+   Section Headings
+========================= */
+
+.section-heading {
+  text-align: center;
+}
+
+.section-heading span {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 13px;
+}
+
+.section-heading h3 {
+  margin: 8px 0 38px;
+  color: var(--taupe);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(34px, 6vw, 52px);
+  font-weight: 400;
+  text-align: center;
+}
+
+/* =========================
+   Wedding Details
+========================= */
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+.detail-card {
+  padding: 34px 22px;
+  border: 1px solid #d4e1ea;
+  background: #ffffff;
+  box-shadow: 0 14px 35px rgba(41, 74, 100, 0.07);
+  text-align: center;
+}
+
+.detail-icon {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--gold);
+  font-size: 31px;
+  text-align: center;
+}
+
+.detail-card h4 {
+  margin: 0 0 12px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.detail-card p {
+  margin: 5px 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  text-align: center;
+}
+
+.outline-btn {
+  border: 1px solid #b9cedd;
+  color: var(--taupe);
+}
+
+.outline-btn:hover {
+  background: var(--taupe);
+  color: #fff;
+}
+
+/* =========================
+   Countdown
+========================= */
+
+.countdown-section {
+  padding: 100px 20px;
+  background:
+    linear-gradient(
+      rgba(225, 237, 245, 0.88),
+      rgba(193, 214, 228, 0.90)
+    ),
+    url("assets/cover.svg") center/cover no-repeat;
+  color: var(--dark);
+  text-align: center;
+}
+
+.countdown-section .section-heading {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-heading.light h3 {
+  color: var(--dark);
+}
+
+.section-heading.light span {
+  color: var(--taupe);
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(80px, 145px));
+  justify-content: center;
+  gap: 14px;
+  width: min(100%, 980px);
+  margin: 0 auto;
+}
+
+.countdown div {
+  padding: 24px 12px;
+  border: 1px solid rgba(90, 126, 153, 0.28);
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--dark);
+  text-align: center;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 12px 30px rgba(41, 74, 100, 0.08);
+}
+
+.countdown strong {
+  display: block;
+  font-size: clamp(40px, 8vw, 66px);
+  font-weight: 400;
+}
+
+.countdown span {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+}
+
+/* =========================
+   RSVP
+========================= */
+
+.rsvp {
+  width: min(100%, 760px);
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.rsvp .section-heading {
+  text-align: center;
+}
+
+.rsvp .section-heading h3 {
+  text-align: center;
+}
+
+.rsvp-intro {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  text-align: center;
+}
+
+/* الفورم نفسه فقط ناحية الشمال */
+
+form {
+  display: grid;
+  gap: 17px;
+  margin: 30px auto;
+  text-align: left;
+  direction: ltr;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  text-align: left;
+  direction: ltr;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #c7d8e4;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--brown);
+  padding: 14px 15px;
+  outline: none;
+  text-align: left;
+  direction: ltr;
+}
+
+input::placeholder,
+textarea::placeholder {
+  text-align: left;
+  direction: ltr;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(82, 120, 149, 0.14);
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+form .primary-btn {
+  justify-self: center;
+}
+
+.form-note {
+  color: #6c8292;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* =========================
+   Footer
+========================= */
+
+footer {
+  padding: 65px 20px;
+  background: var(--dark);
+  color: #fff;
+  text-align: center;
+}
+
+footer h3 {
+  margin: 8px 0;
+  font-size: 45px;
+  font-weight: 500;
+  text-align: center;
+}
+
+footer span {
+  letter-spacing: 0.22em;
+}
+
+/* =========================
+   Animations
+========================= */
+
+.reveal {
+  animation: fadeUp 1.2s ease both;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================
+   Tablet and Mobile
+========================= */
+
+@media (max-width: 760px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown {
+    grid-template-columns: repeat(2, minmax(115px, 1fr));
+  }
+
+  .photo-caption {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 430px) {
+  .section {
+    padding: 75px 17px;
+  }
+
+  .cover-card {
+    width: 100%;
+  }
+
+  .cover-date {
+    letter-spacing: 0.2em;
+  }
+
+  .countdown {
+    gap: 9px;
+  }
+
+  .countdown div {
+    padding: 18px 8px;
+  }
+
+  footer h3 {
+    font-size: 36px;
+  }
+}
+/* ===== Light luxury refinements ===== */
+body {
+  background:
+    radial-gradient(circle at top, rgba(220, 234, 243, 0.42), transparent 38%),
+    var(--cream);
+}
+
+.cover .eyebrow,
+.cover-date {
+  color: #385c76;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.45);
+}
+
+.cover h1 {
+  color: #244861;
+  text-shadow: 0 2px 20px rgba(255, 255, 255, 0.34);
+}
+
+.countdown strong {
+  color: var(--dark);
+}
+
+.countdown span {
+  color: #527895;
+}
+
+footer {
+  background: linear-gradient(145deg, #294a64, #3f6784);
+}
+
+
+
+/* =========================
+   Final scroll stability
+========================= */
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+html {
+  width: 100%;
+  min-height: 100%;
+  scroll-behavior: auto;
+  overflow-x: hidden;
+
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+ 
+}
+
+main,
+.invitation,
+#invitation {
+  width: 100%;
+  min-height: 0;
+  overflow: visible;
+}
+
+.reveal-on-scroll {
+   opacity: 1;
+  transform: none;
+}
+
+.reveal-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.music-button {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+
+  background: rgba(11, 44, 95, 0.92);
+  color: white;
+
+  font-size: 24px;
+  cursor: pointer;
+
+  box-shadow: 0 8px 24px rgba(11, 44, 95, 0.25);
+  backdrop-filter: blur(8px);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.music-button:hover {
+  transform: scale(1.07);
+  background: #123d78;
+}
+
+.music-button:active {
+  transform: scale(0.95);
+}
+
+.music-button.music-playing #musicIcon {
+  animation: musicPulse 1.4s infinite ease-in-out;
+}
+
+@keyframes musicPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@media (max-width: 600px) {
+  .music-button {
+    right: 15px;
+    bottom: 15px;
+
+    width: 48px;
+    height: 48px;
+
+    font-size: 21px;
+  }
+}
+
+/* =========================
+   Full-screen floral frames (vector, sharp on every screen)
+   Each section fills the screen; the flowers sit in its corners
+   and along its edges, drawn as SVG so they never pixelate.
+========================= */
+
+body {
+  background: #f6efe5;
+}
+
+.fx {
+  --c: clamp(180px, min(64vw, 46svh), 440px);   /* corner clusters */
+  --m: clamp(150px, min(52vw, 30svh), 420px);   /* top / bottom centre pieces */
+  --s: clamp(44px, 11vw, 80px);                 /* side vines */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--pt) var(--px) var(--pb);
+  background: radial-gradient(120% 90% at 50% 45%, #fdfaf5 0%, #f7f0e6 65%, #efe4d6 100%);
+  text-align: center;
+}
+
+.fx::before,
+.fx::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.fx::after {
+  inset: 0;
+  z-index: 1;
+  background-repeat: no-repeat;
+}
+
+.fx > .frame-inner {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 540px);
+  margin: 0 auto;
+}
+
+/* V1 + V5: peonies in the corners, centre pieces, gold side vines */
+.v1, .v5 {
+  --pt: calc(var(--c) * 0.62);
+  --pb: calc(var(--c) * 0.62);
+  --px: max(calc(var(--s) + 8px), calc(var(--c) * 0.27));
+}
+
+.v1::after,
+.v5::after {
+  background-position: left top, right top, left bottom, right bottom, center top, center bottom, left center, right center;
+  background-size: var(--c) auto, var(--c) auto, var(--c) auto, var(--c) auto, var(--m) auto, var(--m) auto, var(--s) auto, var(--s) auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat-y, repeat-y;
+}
+
+.v1::after {
+  background-image:
+    url("assets/floral/v1c-tl.svg"), url("assets/floral/v1c-tr.svg"),
+    url("assets/floral/v1c-bl.svg"), url("assets/floral/v1c-br.svg"),
+    url("assets/floral/v1m-top.svg"), url("assets/floral/v1m-bot.svg"),
+    url("assets/floral/v1s-l.svg"), url("assets/floral/v1s-r.svg");
+}
+
+.v5::after {
+  background-image:
+    url("assets/floral/v5c-tl.svg"), url("assets/floral/v5c-tr.svg"),
+    url("assets/floral/v5c-bl.svg"), url("assets/floral/v5c-br.svg"),
+    url("assets/floral/v5m-top.svg"), url("assets/floral/v5m-bot.svg"),
+    url("assets/floral/v1s-l.svg"), url("assets/floral/v1s-r.svg");
+}
+
+/* V2: cream peonies on a double gold frame */
+.v2 {
+  --c2: clamp(170px, min(62vw, 44svh), 420px);
+  --fi: calc(var(--c2) * 0.1);
+  --pt: calc(var(--c2) * 0.6);
+  --pb: calc(var(--c2) * 0.6);
+  --px: max(calc(var(--fi) + 22px), calc(var(--c2) * 0.3));
+}
+
+.v2::before {
+  inset: var(--fi);
+  z-index: 0;
+  border: 1.5px solid #c2a067;
+  outline: 1px solid rgba(194, 160, 103, 0.55);
+  outline-offset: -7px;
+}
+
+.v2::after {
+  background-image:
+    url("assets/floral/v2c-tl.svg"), url("assets/floral/v2c-tr.svg"),
+    url("assets/floral/v2c-bl.svg"), url("assets/floral/v2c-br.svg");
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: var(--c2) auto;
+}
+
+/* V3: bouquet on top of a brown vine frame */
+.v3 {
+  --b: clamp(260px, min(96vw, 56svh), 620px);
+  --fi3: clamp(16px, 6vw, 64px);
+  --t3: clamp(40px, 9vw, 64px);
+  --w3: clamp(200px, 60vw, 460px);
+  --c3: clamp(110px, 34vw, 250px);
+  --pt: calc(var(--b) * 0.633 + 6px);
+  --pb: calc(var(--fi3) + var(--w3) * 0.2 + 10px);
+  --px: calc(var(--fi3) + 24px);
+}
+
+.v3::before {
+  top: calc(var(--b) * 0.36);
+  left: var(--fi3);
+  right: var(--fi3);
+  bottom: var(--fi3);
+  z-index: 0;
+  border: 2px solid #8b5a3c;
+  outline: 1px solid rgba(139, 90, 60, 0.35);
+  outline-offset: -7px;
+  background-image: url("assets/floral/v3s-l.svg"), url("assets/floral/v3s-r.svg");
+  background-position: left calc(var(--t3) * -0.5) top 0, right calc(var(--t3) * -0.5) top 0;
+  background-size: var(--t3) auto;
+  background-repeat: repeat-y;
+}
+
+.v3::after {
+  background-image:
+    url("assets/floral/v3b-top.svg"), url("assets/floral/v3w-bot.svg"),
+    url("assets/floral/v3c-tl.svg"), url("assets/floral/v3c-tr.svg"),
+    url("assets/floral/v3c-bl.svg"), url("assets/floral/v3c-br.svg");
+  background-position:
+    center top, center bottom calc(var(--fi3) - var(--w3) * 0.239),
+    left top, right top, left bottom, right bottom;
+  background-size: var(--b) auto, var(--w3) auto, var(--c3) auto, var(--c3) auto, var(--c3) auto, var(--c3) auto;
+}
+
+/* V4 + V6: peach peonies & lavender on triple gold lines */
+.v4, .v6 {
+  --c4: clamp(190px, min(62vw, 46svh), 480px);
+  --m4: clamp(160px, min(54vw, 32svh), 440px);
+  --c4s: clamp(120px, min(42vw, 30svh), 320px);
+  --m4s: clamp(120px, min(38vw, 22svh), 280px);
+  --fi4: clamp(12px, 4vw, 40px);
+  --px: calc(var(--fi4) + 24px);
+}
+
+.v4 {
+  --pt: calc(var(--c4s) * 0.45 + 10px);
+  --pb: calc(var(--c4) * 0.66);
+}
+
+.v6 {
+  --pt: calc(var(--c4) * 0.66);
+  --pb: calc(var(--c4s) * 0.45 + 10px);
+}
+
+.v4::before,
+.v6::before {
+  inset: var(--fi4);
+  z-index: 0;
+  border: 5px double #c2a067;
+  outline: 1px solid rgba(194, 160, 103, 0.7);
+  outline-offset: -11px;
+}
+
+.v4::after {
+  background-image:
+    url("assets/floral/v4m-bot.svg"),
+    url("assets/floral/v4c-bl.svg"), url("assets/floral/v4c-br.svg"),
+    url("assets/floral/v4t-top.svg"),
+    url("assets/floral/v4s-tl.svg"), url("assets/floral/v4s-tr.svg");
+  background-position: center bottom, left bottom, right bottom, center top, left top, right top;
+  background-size: var(--m4) auto, var(--c4) auto, var(--c4) auto, var(--m4s) auto, var(--c4s) auto, var(--c4s) auto;
+}
+
+.v6::after {
+  background-image:
+    url("assets/floral/v4m-top.svg"),
+    url("assets/floral/v4c-tl.svg"), url("assets/floral/v4c-tr.svg"),
+    url("assets/floral/v4t-bot.svg"),
+    url("assets/floral/v4s-bl.svg"), url("assets/floral/v4s-br.svg");
+  background-position: center top, left top, right top, center bottom, left bottom, right bottom;
+  background-size: var(--m4) auto, var(--c4) auto, var(--c4) auto, var(--m4s) auto, var(--c4s) auto, var(--c4s) auto;
+}
+
+/* Cover */
+.cover.fx {
+  place-items: initial;
+}
+
+.cover-shade {
+  display: none;
+}
+
+.cover-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+}
+
+.cover h1 {
+  font-size: clamp(60px, 15vw, 112px);
+}
+
+/* Content inside the frames */
+.fx .section-heading h3 {
+  margin-bottom: 26px;
+}
+
+.verse.fx .ornament {
+  margin-bottom: 8px;
+}
+
+.verse.fx .ayah {
+  margin: 16px auto;
+  font-size: clamp(23px, 5.4vw, 34px);
+  line-height: 1.9;
+}
+
+.welcome.fx {
+  padding-top: var(--pt);
+}
+
+.welcome.fx h2 {
+  font-size: clamp(56px, 14vw, 100px);
+  margin: 12px 0 20px;
+}
+
+.welcome.fx .arabic-copy {
+  margin: 0;
+}
+
+.fx .details-grid {
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 0;
+}
+
+.fx .detail-card {
+  padding: 20px 18px;
+  border: 1px solid rgba(194, 160, 103, 0.45);
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: none;
+}
+
+.fx .detail-icon {
+  margin-bottom: 6px;
+}
+
+.countdown-section.fx {
+  color: var(--dark);
+}
+
+.countdown-section.fx .countdown {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 340px);
+  gap: 10px;
+}
+
+.countdown-section.fx .countdown div {
+  padding: 16px 8px;
+  border-color: rgba(194, 160, 103, 0.45);
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: none;
+}
+
+.rsvp.fx form {
+  margin: 20px auto;
+}
+
+.rsvp.fx input,
+.rsvp.fx textarea {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.rsvp.fx textarea {
+  min-height: 100px;
+}
+
+/* V7: keepsake photo between peony garlands */
+.v7 {
+  --pt: calc(var(--m) * 0.5);
+  --pb: calc(var(--m) * 0.5);
+  --px: calc(var(--s) + 14px);
+}
+
+.v7::after {
+  background-image:
+    url("assets/floral/v1m-top.svg"), url("assets/floral/v1m-bot.svg"),
+    url("assets/floral/v1s-l.svg"), url("assets/floral/v1s-r.svg");
+  background-position: center top, center bottom, left center, right center;
+  background-size: var(--m) auto, var(--m) auto, var(--s) auto, var(--s) auto;
+  background-repeat: no-repeat, no-repeat, repeat-y, repeat-y;
+}
+
+.keepsake {
+  width: min(100%, calc((100svh - var(--pt) - var(--pb) - 120px) * 0.747), 420px);
+  margin: 0 auto;
+  padding: 10px 10px 12px;
+  background: #fffdf9;
+  border: 1px solid rgba(194, 160, 103, 0.6);
+  outline: 1px solid rgba(194, 160, 103, 0.45);
+  outline-offset: 5px;
+  box-shadow: 0 14px 30px -18px rgba(60, 40, 20, 0.45);
+  transform: rotate(-1.2deg);
+}
+
+.keepsake img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 956 / 1280;
+  object-fit: cover;
+}
+
+.keepsake-caption {
+  margin: 28px 0 0;
+  font-size: clamp(28px, 7vw, 40px);
+  line-height: 1.1;
+  color: var(--dark);
+}
+
+.keepsake-date {
+  margin: 8px 0 0;
+  font-size: 15px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted, #527895);
+}
+
+/* RSVP: spam trap and inline status */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.rsvp-status {
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  font-size: 18px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.rsvp-status.ok {
+  color: #2f6b4f;
+}
+
+.rsvp-status.error {
+  color: #a3343f;
+}
